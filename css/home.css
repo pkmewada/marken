@@ -416,8 +416,7 @@ a.contact-detail__value:hover {
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 48px 100%;
   pointer-events: none;
 }
-/* Soft colour glows behind the cards — a backdrop blur needs something to blur,
-   otherwise the glass reads as a flat tint. */
+/* Soft colour glows behind the transparent cards, so the band isn't a flat gradient. */
 .stats::after {
   content: "";
   position: absolute;
@@ -447,36 +446,14 @@ a.contact-detail__value:hover {
   position: relative;
   overflow: hidden;
   border-radius: 18px;
-  /* Frosted glass: translucent fill, blurred backdrop, bright top edge, drop shadow for depth. */
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0.06) 100%);
+  /* Transparent card: the band's gradient shows through; only a thin outline marks the card. */
+  background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.28);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  backdrop-filter: blur(14px) saturate(160%);
-  box-shadow:
-    0 18px 40px rgba(0, 10, 40, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.45),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
   /* Includes .reveal's opacity/transform, which this rule would otherwise override. */
-  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), background 0.5s var(--ease), border-color 0.5s var(--ease), box-shadow 0.5s var(--ease);
-}
-/* Glossy sheen across the top-left of each card. */
-.stats__card::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 45% 0;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.06) 40%, transparent 60%);
-  pointer-events: none;
-}
-.stats__card > * {
-  position: relative;
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease), border-color 0.5s var(--ease);
 }
 .stats__card:hover {
-  background: linear-gradient(160deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.1) 100%);
-  border-color: rgba(255, 255, 255, 0.45);
-  box-shadow:
-    0 26px 50px rgba(0, 10, 40, 0.45),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.5);
   transform: translateY(-4px);
 }
 .stats__card:nth-child(2) { transition-delay: 0.06s; }
