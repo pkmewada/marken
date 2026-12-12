@@ -9,324 +9,13 @@
     content="MarkEn — precision-engineered medical cold chain, blood bank, hospital furniture and critical care technology, trusted by 20,000+ healthcare institutions worldwide."
   />
   <title>MarkEn | Precision Medical Technology</title>
-  <link rel="stylesheet" href="css/base.css?v=2173" />
-  <link rel="stylesheet" href="css/header.css?v=2173" />
-  <link rel="stylesheet" href="css/hero.css?v=2173" />
-  <link rel="stylesheet" href="css/home.css?v=2173" />
-  <link rel="stylesheet" href="css/products.css?v=2173" />
-  <link rel="stylesheet" href="css/blog.css?v=2173" />
-  <link rel="stylesheet" href="css/footer.css?v=2173" />
-  <style>
-    /* vertical slider – placed after Our Story section */
-    /* .vs-scroll is taller than the slider (height set by the slider script) and the slider
-       sticks below the compact header while the page scrolls through it; the scroll
-       position picks the slide. Page scrolling itself is never blocked. */
-    .vs-scroll {
-      height: calc(100vh - var(--util-h) + var(--vs-extra, 0px));
-    }
-    .vertical-slider-section {
-      position: sticky;
-      top: var(--util-h);
-      height: calc(100vh - var(--util-h));
-      width: 100%;
-      overflow: hidden;
-      background: #0b1219;
-      overscroll-behavior: auto;
-    }
-    
-    /* Animated gradient overlay */
-    .vertical-slider-section::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: 
-        linear-gradient(180deg, 
-          rgba(11, 18, 25, 0.4) 0%,
-          transparent 30%,
-          transparent 70%,
-          rgba(11, 18, 25, 0.6) 100%
-        );
-      opacity: 0;
-      transition: opacity 0.8s ease;
-    }
-    .vertical-slider-section:hover::before {
-      opacity: 1;
-    }
-    
-    /* Slide content wrapper with zoom effect */
-    .vertical-slider-track .vs-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
-    }
-    
-    .vertical-slider-track .vs-slide img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      transition: transform 8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-      transform: scale(1.05);
-    }
-    
-    /* Active slide gets zoomed in */
-    .vertical-slider-track .vs-slide.active img {
-      transform: scale(1);
-    }
-    
-    /* Slide overlay with text that appears on hover */
-    .vs-slide-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-      opacity: 0;
-      transition: opacity 0.6s ease, transform 0.6s ease;
-      transform: translateY(20px);
-      background: rgba(0, 0, 0, 0.3);
-      pointer-events: none;
-    }
-    .vertical-slider-section:hover .vs-slide-overlay {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    .vs-slide-overlay .slide-number {
-      color: rgba(255,255,255,0.3);
-      font-size: 6rem;
-      font-weight: 700;
-      font-family: var(--font-heading, sans-serif);
-      letter-spacing: 0.05em;
-      line-height: 1;
-      text-shadow: 0 4px 30px rgba(0,0,0,0.5);
-    }
-    .vs-slide-overlay .slide-title {
-      color: #fff;
-      font-size: 1.5rem;
-      font-weight: 500;
-      margin-top: 0.5rem;
-      text-shadow: 0 2px 20px rgba(0,0,0,0.6);
-      letter-spacing: 0.1em;
-    }
-    
-    /* dot pagination – right center with glow */
-    .vs-dots {
-      position: absolute;
-      right: 2rem;
-      top: 50%;
-      transform: translateY(-50%);
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-      z-index: 10;
-      pointer-events: none;
-    }
-    .vs-dots .dot {
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.25);
-      border: 2px solid rgba(255,255,255,0.15);
-      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-      pointer-events: auto;
-      cursor: pointer;
-      box-shadow: 0 0 8px rgba(0,0,0,0.3);
-      position: relative;
-    }
-    .vs-dots .dot::before {
-      content: '';
-      position: absolute;
-      inset: -6px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    .vs-dots .dot:hover {
-      background: rgba(255,255,255,0.5);
-      transform: scale(1.15);
-    }
-    .vs-dots .dot.active {
-      background: #ffffff;
-      transform: scale(1.3);
-      border-color: #ffffff;
-      box-shadow: 0 0 20px rgba(255,255,255,0.3), 0 0 60px rgba(255,255,255,0.1);
-    }
-    .vs-dots .dot.active::before {
-      border-color: rgba(255,255,255,0.2);
-      animation: pulse-ring 2s ease-in-out infinite;
-    }
-    @keyframes pulse-ring {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.3; }
-    }
-    
-    /* Progress bar at bottom */
-    .vs-progress {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      height: 3px;
-      background: rgba(255,255,255,0.15);
-      z-index: 10;
-      width: 100%;
-    }
-    .vs-progress-bar {
-      height: 100%;
-      background: linear-gradient(90deg, #ffffff, rgba(255,255,255,0.5));
-      width: 0%;
-      box-shadow: 0 0 20px rgba(255,255,255,0.2);
-    }
-    
-    /* slide counter */
-    .vs-counter {
-      position: absolute;
-      bottom: 2.5rem;
-      right: 2rem;
-      color: rgba(255,255,255,0.5);
-      font-size: 0.85rem;
-      font-weight: 300;
-      letter-spacing: 0.15em;
-      z-index: 10;
-      font-family: var(--font-body, sans-serif);
-      transition: color 0.4s ease;
-    }
-    .vertical-slider-section:hover .vs-counter {
-      color: rgba(255,255,255,0.8);
-    }
-    
-    /* scroll indicators with improved styling */
-    .vs-scroll-indicator {
-      position: absolute;
-      left: 50%;
-      transform: translateX(-50%);
-      color: rgba(255,255,255,0.3);
-      font-size: 0.65rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      z-index: 10;
-      font-family: var(--font-body, sans-serif);
-      opacity: 0;
-      transition: opacity 0.8s ease, transform 0.6s ease;
-      pointer-events: none;
-      text-align: center;
-    }
-    .vs-scroll-indicator.top {
-      top: 2rem;
-      transform: translateX(-50%) translateY(-10px);
-    }
-    .vs-scroll-indicator.bottom {
-      bottom: 2rem;
-      transform: translateX(-50%) translateY(10px);
-    }
-    .vs-scroll-indicator.visible {
-      opacity: 0.6;
-      transform: translateX(-50%) translateY(0);
-    }
-    .vs-scroll-indicator:hover {
-      opacity: 1;
-    }
-    .vs-scroll-indicator svg {
-      display: block;
-      margin: 0 auto 0.5rem;
-      width: 18px;
-      height: 18px;
-      animation: bounce-down 2.5s ease-in-out infinite;
-      stroke: rgba(255,255,255,0.5);
-    }
-    .vs-scroll-indicator.top svg {
-      animation-name: bounce-up;
-    }
-    @keyframes bounce-down {
-      0%, 100% { transform: translateY(0); opacity: 1; }
-      50% { transform: translateY(10px); opacity: 0.3; }
-    }
-    @keyframes bounce-up {
-      0%, 100% { transform: translateY(0); opacity: 1; }
-      50% { transform: translateY(-10px); opacity: 0.3; }
-    }
-    
-    /* Slide transition glow effect */
-    .vertical-slider-track {
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      width: 100%;
-      will-change: transform;   /* no transition: the slider script moves it with the scroll */
-    }
-    
-    /* Subtle vignette on images */
-    .vertical-slider-track .vs-slide::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: radial-gradient(ellipse at center, transparent 50%, rgba(0,0,0,0.3) 100%);
-      opacity: 0.5;
-      transition: opacity 0.8s ease;
-    }
-    .vertical-slider-section:hover .vs-slide::after {
-      opacity: 0.7;
-    }
-    
-    /* CRITICAL: Keep scrollbar always visible */
-    html {
-      overflow-y: scroll;
-    }
-    
-    /* The header does not collapse at 1024px and below, so leave room for all of it */
-    @media (max-width: 1024px) {
-      .vs-scroll {
-        height: calc(100vh - var(--header-h) + var(--vs-extra, 0px));
-      }
-      .vertical-slider-section {
-        top: var(--header-h);
-        height: calc(100vh - var(--header-h));
-      }
-    }
-
-    /* small screens */
-    @media (max-width: 768px) {
-      .vs-dots {
-        right: 1rem;
-        gap: 0.75rem;
-      }
-      .vs-dots .dot {
-        width: 12px;
-        height: 12px;
-      }
-      .vs-counter {
-        bottom: 1.5rem;
-        right: 1rem;
-        font-size: 0.7rem;
-      }
-      .vs-scroll-indicator {
-        display: none;
-      }
-      .vs-slide-overlay .slide-number {
-        font-size: 3rem;
-      }
-      .vs-slide-overlay .slide-title {
-        font-size: 1rem;
-      }
-      .vertical-slider-section::before {
-        opacity: 1;
-      }
-      .vs-progress {
-        height: 2px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="css/base.css?v=2175" />
+  <link rel="stylesheet" href="css/header.css?v=2175" />
+  <link rel="stylesheet" href="css/hero.css?v=2175" />
+  <link rel="stylesheet" href="css/home.css?v=2175" />
+  <link rel="stylesheet" href="css/products.css?v=2175" />
+  <link rel="stylesheet" href="css/blog.css?v=2175" />
+  <link rel="stylesheet" href="css/footer.css?v=2175" />
 </head>
 <body>
 
@@ -371,7 +60,7 @@
             </div>
           </div>
           <a href="certifications">Certificates</a>
-          <a href="index.html#clients">Clients</a>
+          <a href="clients">Clients</a>
           <a href="blog.html">Blog</a>
           <a href="about-us">About Us</a>
         </nav>
@@ -399,7 +88,7 @@
         </div>
       </div>
       <a href="certifications">Certificates</a>
-      <a href="index.html#clients">Clients</a>
+      <a href="clients">Clients</a>
       <a href="blog.html">Blog</a>
       <a href="about-us">About Us</a>
       <a href="index.html#contact">Contact Us</a>
@@ -502,58 +191,38 @@
         ]
       </script>
 
-      <!-- VERTICAL SLIDER SECTION (after Our Story) -->
-      <div class="vs-scroll" id="vsScroll">
-      <section class="vertical-slider-section" id="verticalSlider">
-        <div class="vertical-slider-track" id="vsTrack">
-          <div class="vs-slide active">
-            <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=1200&h=800&fit=crop" alt="Medical Equipment" />
-            <div class="vs-slide-overlay">
-              <span class="slide-number">01</span>
-              <span class="slide-title">Medical Equipment</span>
-            </div>
+      <!-- What We Build: stacking cards (after Our Story). Each card is CSS-sticky below the header and the
+           next one scrolls up over it; the inline script at the end only shrinks the card being covered. -->
+      <section class="section stack" id="what-we-build">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow reveal">What We Build</span>
+            <h2 class="reveal">Engineered for Every Point of Care</h2>
           </div>
-          <div class="vs-slide">
-            <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&h=800&fit=crop" alt="Blood Bank" />
-            <div class="vs-slide-overlay">
-              <span class="slide-number">02</span>
-              <span class="slide-title">Blood Bank</span>
-            </div>
+          <div class="stack__cards">
+            <article class="stack__card">
+              <div class="stack__media">
+                <img src="https://images.unsplash.com/photo-1581093588401-fbb62a02f120?w=1200&h=800&fit=crop" alt="Medical Equipment" loading="lazy" />
+              </div>
+            </article>
+            <article class="stack__card">
+              <div class="stack__media">
+                <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=1200&h=800&fit=crop" alt="Blood Bank" loading="lazy" />
+              </div>
+            </article>
+            <article class="stack__card">
+              <div class="stack__media">
+                <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1200&h=800&fit=crop" alt="Hospital Furniture" loading="lazy" />
+              </div>
+            </article>
+            <article class="stack__card">
+              <div class="stack__media">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=800&fit=crop" alt="Medical Technology" loading="lazy" />
+              </div>
+            </article>
           </div>
-          <div class="vs-slide">
-            <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=1200&h=800&fit=crop" alt="Hospital Furniture" />
-            <div class="vs-slide-overlay">
-              <span class="slide-number">03</span>
-              <span class="slide-title">Hospital Furniture</span>
-            </div>
-          </div>
-          <div class="vs-slide">
-            <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1200&h=800&fit=crop" alt="Medical Technology" />
-            <div class="vs-slide-overlay">
-              <span class="slide-number">04</span>
-              <span class="slide-title">Medical Technology</span>
-            </div>
-          </div>
-        </div>
-        <!-- Progress bar -->
-        <div class="vs-progress">
-          <div class="vs-progress-bar" id="vsProgress"></div>
-        </div>
-        <!-- dot pagination right center -->
-        <div class="vs-dots" id="vsDots"></div>
-        <!-- slide counter -->
-        <div class="vs-counter" id="vsCounter">01 / 04</div>
-        <!-- scroll indicators -->
-        <div class="vs-scroll-indicator top" id="scrollTop">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="18 15 12 9 6 15" /></svg>
-          Scroll up
-        </div>
-        <div class="vs-scroll-indicator bottom" id="scrollBottom">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9" /></svg>
-          Scroll down
         </div>
       </section>
-      </div>
 
       <!-- Featured collection -->
       <section class="section featured container">
@@ -605,89 +274,18 @@
         </div>
       </section>
 
-      <!-- Our Clients — one logo row loops continuously (pause on hover); the inline script at the end duplicates the list for a seamless loop -->
+      <!-- Our Clients — sector tabs over a logo grid; the inline script at the end fills both from js/clients-data.js -->
       <section class="section clients" id="clients">
-        <div class="container section-head">
-          <span class="eyebrow reveal">Our Clients</span>
-          <h2 class="reveal">Trusted by India's Leading Institutions</h2>
-          <p class="reveal">Government health departments, premier medical institutes, research organisations, the armed forces and public sector enterprises rely on MarkEn systems every day.</p>
-        </div>
-        <div class="clients__marquee reveal">
-          <div class="clients__row">
-            <ul class="clients__track">
-              <li class="clients__logo"><img src="images/clients/client-01.webp" alt="ICMR" title="ICMR" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-02.webp" alt="All India Institute of Medical Sciences" title="All India Institute of Medical Sciences" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-03.webp" alt="All India Institute of Medical Sciences (AIIMS)" title="All India Institute of Medical Sciences (AIIMS)" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-04.webp" alt="All India Institute of Medical Sciences, Patna" title="All India Institute of Medical Sciences, Patna" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-05.webp" alt="Dr. Ram Manohar Lohia Institute of Medical Sciences" title="Dr. Ram Manohar Lohia Institute of Medical Sciences" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-06.webp" alt="King George’s Medical University" title="King George’s Medical University" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-07.webp" alt="Post Graduate Institute of Medical Education and Research, Chandigarh" title="Post Graduate Institute of Medical Education and Research, Chandigarh" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-08.webp" alt="Tata Memorial Centre, Mumbai" title="Tata Memorial Centre, Mumbai" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-09.webp" alt="Homi Bhabha Cancer Hospital and Research Centre" title="Homi Bhabha Cancer Hospital and Research Centre" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-10.webp" alt="Gujarat Cancer Research Institute" title="Gujarat Cancer Research Institute" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-11.webp" alt="ESIC Haryana" title="ESIC Haryana" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-12.webp" alt="ICAR – Indian Council of Agricultural Research" title="ICAR – Indian Council of Agricultural Research" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-13.webp" alt="Central Agricultural University, Imphal" title="Central Agricultural University, Imphal" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-14.webp" alt="Bhabha Atomic Research Centre" title="Bhabha Atomic Research Centre" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-15.webp" alt="Haffkine Bio-Pharmaceutical Corporation" title="Haffkine Bio-Pharmaceutical Corporation" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-16.webp" alt="DG Armed Forces Medical Services, Delhi" title="DG Armed Forces Medical Services, Delhi" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-17.webp" alt="Base Hospital, Indian Army, Barrackpore" title="Base Hospital, Indian Army, Barrackpore" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-18.webp" alt="Indian Army" title="Indian Army" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-19.webp" alt="Indian Air Force" title="Indian Air Force" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-20.webp" alt="Indian Navy" title="Indian Navy" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-21.webp" alt="AOC Airmen Training School" title="AOC Airmen Training School" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-22.webp" alt="ISRO" title="ISRO" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-23.webp" alt="Directorate of Health Services, Jammu &amp; Kashmir" title="Directorate of Health Services, Jammu &amp; Kashmir" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-24.webp" alt="Directorate of Health Services, Manipur" title="Directorate of Health Services, Manipur" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-25.webp" alt="Medical Education Department, Uttar Pradesh" title="Medical Education Department, Uttar Pradesh" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-26.webp" alt="Tamil Nadu Health Department" title="Tamil Nadu Health Department" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-27.webp" alt="Health &amp; Family Welfare Department, Government of Gujarat" title="Health &amp; Family Welfare Department, Government of Gujarat" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-28.webp" alt="Central Government Health Scheme (CGHS)" title="Central Government Health Scheme (CGHS)" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-29.webp" alt="Swasthya Vibhag, Bihar" title="Swasthya Vibhag, Bihar" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-30.webp" alt="Arogya Vibhag, Maharashtra Public Health Department" title="Arogya Vibhag, Maharashtra Public Health Department" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-31.webp" alt="Kerala Health Department" title="Kerala Health Department" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-32.webp" alt="Directorate of Health Services" title="Directorate of Health Services" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-33.webp" alt="Government of Telangana" title="Government of Telangana" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-34.webp" alt="Maharashtra Shasan" title="Maharashtra Shasan" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-35.webp" alt="Government of Nagaland" title="Government of Nagaland" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-36.webp" alt="OSMCL Odisha" title="OSMCL Odisha" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-37.webp" alt="Government of Punjab" title="Government of Punjab" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-38.webp" alt="Seal of Punjab" title="Seal of Punjab" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-39.webp" alt="Department of Health" title="Department of Health" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-40.webp" alt="Haryana" title="Haryana" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-41.webp" alt="Goa" title="Goa" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-42.webp" alt="West Bengal" title="West Bengal" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-43.webp" alt="Sikkim" title="Sikkim" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-44.webp" alt="Tripura" title="Tripura" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-45.webp" alt="Assam" title="Assam" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-46.webp" alt="Andhra Pradesh" title="Andhra Pradesh" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-47.webp" alt="Chhattisgarh" title="Chhattisgarh" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-48.webp" alt="Mizoram" title="Mizoram" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-49.webp" alt="Uttarakhand" title="Uttarakhand" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-50.webp" alt="NHPC" title="NHPC" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-51.webp" alt="Indian Railways" title="Indian Railways" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-52.webp" alt="HAL – Hindustan Aeronautics Limited" title="HAL – Hindustan Aeronautics Limited" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-53.webp" alt="Hindustan Petroleum" title="Hindustan Petroleum" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-54.webp" alt="Indian Oil Corporation Ltd" title="Indian Oil Corporation Ltd" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-55.webp" alt="Power Grid Corporation of India Limited" title="Power Grid Corporation of India Limited" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-56.webp" alt="Western Coalfields" title="Western Coalfields" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-57.webp" alt="South Eastern Coalfields Limited" title="South Eastern Coalfields Limited" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-58.webp" alt="Ministry of Coal" title="Ministry of Coal" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-59.webp" alt="Delhi State Industrial and Infrastructure Development Corporation (DSIIDC)" title="Delhi State Industrial and Infrastructure Development Corporation (DSIIDC)" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-60.webp" alt="Ircon International" title="Ircon International" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-61.webp" alt="Vishwakarma Government Engineering College, Gandhinagar" title="Vishwakarma Government Engineering College, Gandhinagar" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-62.webp" alt="Assam Medical Services Corporation Limited (AMSCL)" title="Assam Medical Services Corporation Limited (AMSCL)" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-63.webp" alt="Pioneer Health Tech, Mohali" title="Pioneer Health Tech, Mohali" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-64.webp" alt="Arpan Blood Bank" title="Arpan Blood Bank" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-65.webp" alt="New Life Blood Bank" title="New Life Blood Bank" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-66.webp" alt="Ranks International, Haryana" title="Ranks International, Haryana" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-67.webp" alt="Technocraft Associates" title="Technocraft Associates" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-68.webp" alt="Mafatlal" title="Mafatlal" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-69.webp" alt="HP" title="HP" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-70.webp" alt="West Bengal Livestock Development Corporation Limited" title="West Bengal Livestock Development Corporation Limited" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-71.webp" alt="Bharat Electronics" title="Bharat Electronics" loading="lazy" decoding="async" /></li>
-              <li class="clients__logo"><img src="images/clients/client-72.webp" alt="Central Ground Water Board (CGWB), Bihar" title="Central Ground Water Board (CGWB), Bihar" loading="lazy" decoding="async" /></li>
-            </ul>
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow reveal">Our Clients</span>
+            <h2 class="reveal">Trusted by India's Leading Institutions</h2>
+            <p class="reveal">Government health departments, premier medical institutes, research organisations, the armed forces and public sector enterprises rely on MarkEn systems every day.</p>
+          </div>
+          <div class="clients__tabs reveal" id="clients-tabs" role="tablist" aria-label="Client sectors"></div>
+          <ul class="clients__grid" id="clients-grid" role="tabpanel"></ul>
+          <div class="clients__cta reveal">
+            <a href="clients" class="btn btn-fill">Explore All Clients <i>&rarr;</i></a>
           </div>
         </div>
       </section>
@@ -872,7 +470,7 @@
           <ul>
             <li><a href="about-us">About Us</a></li>
             <li><a href="certifications">Certificates</a></li>
-            <li><a href="index.html#clients">Clients</a></li>
+            <li><a href="clients">Clients</a></li>
             <li><a href="products.html">Gallery</a></li>
             <li><a href="blog.html">Blog</a></li>
             <li><a href="index.html#contact">Contact Us</a></li>
@@ -923,85 +521,34 @@
   </div>
 
   <script>
-    // Vertical slider, tied directly to the page scroll: while #vsScroll passes under
-    // the sticky slider, the track moves exactly with the scroll (no timers, no
-    // hijacking), so every slide passes in order and the page simply carries on
-    // scrolling after the last one — in both directions, with wheel, touch or keys.
-    (function(){
-      const wrap = document.getElementById("vsScroll");
-      const slider = document.getElementById("verticalSlider");
-      const track = document.getElementById("vsTrack");
-      const dotsBox = document.getElementById("vsDots");
-      const counter = document.getElementById("vsCounter");
-      const topIndicator = document.getElementById("scrollTop");
-      const bottomIndicator = document.getElementById("scrollBottom");
-      const progressBar = document.getElementById("vsProgress");
-      if(!wrap || !slider || !track) return;
-
-      const slides = track.querySelectorAll(".vs-slide");
-      const total = slides.length;
-      const STEP_VH = 80;       // page scroll per slide
-      let current = -1;
+    // What We Build: the stacking itself is CSS (sticky cards), so scrolling stays native and smooth.
+    // This only scales each card down a little as the next card slides over it.
+    (() => {
+      const cards = [...document.querySelectorAll(".stack__card")];
+      if (cards.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       let ticking = false;
-
-      // Reserve the scroll distance the slides take (CSS adds it to the wrapper height).
-      wrap.style.setProperty("--vs-extra", `${(total - 1) * STEP_VH}vh`);
-      const stepPx = () => window.innerHeight * STEP_VH / 100;
-      const stickyTop = () => parseFloat(getComputedStyle(slider).top) || 0;
-
-      const dots = [];
-      for(let i=0; i<total; i++){
-        const dot = document.createElement("span");
-        dot.className = "dot";
-        dot.addEventListener("click", () => {
-          const wrapTop = wrap.getBoundingClientRect().top + window.scrollY - stickyTop();
-          window.scrollTo({ top: wrapTop + i * stepPx(), behavior: "smooth" });
-        });
-        dotsBox.appendChild(dot);
-        dots.push(dot);
-      }
-
-      function update(){
+      function update() {
         ticking = false;
-        const scrolled = stickyTop() - wrap.getBoundingClientRect().top;
-        const pos = Math.max(0, Math.min(total - 1, scrolled / stepPx()));   // 0 … total-1, fractional
-        track.style.transform = `translateY(-${pos * 100}%)`;
-        if(progressBar) progressBar.style.width = ((pos + 1) / total * 100) + "%";
-
-        const i = Math.round(pos);
-        if(i === current) return;
-        current = i;
-        slides.forEach((slide, n) => slide.classList.toggle("active", n === i));
-        dots.forEach((dot, n) => dot.classList.toggle("active", n === i));
-        counter.textContent = String(i + 1).padStart(2, "0") + " / " + String(total).padStart(2, "0");
-        if(topIndicator) topIndicator.classList.toggle("visible", i > 0);
-        if(bottomIndicator) bottomIndicator.classList.toggle("visible", i < total - 1);
+        const stickTop = parseFloat(getComputedStyle(cards[0]).top) || 0;
+        cards.slice(0, -1).forEach((card, i) => {
+          const gap = cards[i + 1].getBoundingClientRect().top - stickTop;   // card height → 0 while covering
+          const covered = Math.min(Math.max(1 - gap / card.offsetHeight, 0), 1);
+          card.style.transform = covered ? `scale(${1 - covered * 0.06})` : "";
+        });
       }
-      // Once scrolling stops inside the slider range, settle on the nearest slide so
-      // it never rests showing half of two slides. Outside the range nothing moves.
-      let snapTimer;
-      function snap(){
-        const scrolled = stickyTop() - wrap.getBoundingClientRect().top;
-        const pos = scrolled / stepPx();
-        if(pos <= 0 || pos >= total - 1) return;
-        const target = Math.round(pos);
-        if(Math.abs(pos - target) < 0.01) return;
-        window.scrollBy({ top: (target - pos) * stepPx(), behavior: "smooth" });
-      }
-      function onScroll(){
-        if(!ticking){ ticking = true; requestAnimationFrame(update); }
-        clearTimeout(snapTimer);
-        snapTimer = setTimeout(snap, 150);
-      }
+      const onScroll = () => {
+        if (!ticking) { ticking = true; requestAnimationFrame(update); }
+      };
       window.addEventListener("scroll", onScroll, { passive: true });
       window.addEventListener("resize", onScroll);
-      update();   // page may load already scrolled (reload, back button)
+      update();
     })();
   </script>
   <script src="api/catalog.php"></script>
-  <script src="js/data.js?v=2173"></script>
-  <script src="js/blog-render.js?v=2173"></script>
-  <script src="js/main.js?v=2173"></script>
+  <script src="js/data.js?v=2175"></script>
+  <script src="js/blog-render.js?v=2175"></script>
+  <script src="js/clients-data.js?v=2175"></script>
+  <script src="js/main.js?v=2175"></script>
   <script>
     document.querySelectorAll(".cert-card").forEach((card) => {
       const desc = card.querySelector(".cert-card__desc");
@@ -1064,14 +611,26 @@
       document.getElementById("home-featured-grid").innerHTML = picks.map(productCardHTML).join("");
     })();
 
-    // Our Clients: each logo list is duplicated so the CSS animation (translateX -50%) loops without a jump.
-    document.querySelectorAll(".clients__track").forEach((track) => {
-      track.querySelectorAll(".clients__logo").forEach((li) => {
-        const copy = li.cloneNode(true);
-        copy.setAttribute("aria-hidden", "true");
-        track.appendChild(copy);
+    // Our Clients: one tab per sector; the grid shows that sector's first 10 logos (all of them on the Clients page).
+    (() => {
+      const tabs = document.getElementById("clients-tabs");
+      const grid = document.getElementById("clients-grid");
+      tabs.innerHTML = CLIENT_GROUPS.map((group, i) => `
+        <button type="button" class="clients__tab" role="tab" id="clients-tab-${i}" aria-controls="clients-grid">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">${group.icon}</svg>${group.tab}
+        </button>`).join("");
+      const buttons = [...tabs.children];
+      const show = (i) => {
+        buttons.forEach((button, n) => button.setAttribute("aria-selected", n === i));
+        grid.setAttribute("aria-labelledby", `clients-tab-${i}`);
+        grid.innerHTML = CLIENT_GROUPS[i].logos.slice(0, 10).map((logo) => clientLogoHTML(logo)).join("");
+      };
+      tabs.addEventListener("click", (e) => {
+        const button = e.target.closest(".clients__tab");
+        if (button) show(buttons.indexOf(button));
       });
-    });
+      show(0);
+    })();
   </script>
 </body>
 </html>
