@@ -1325,9 +1325,12 @@ body.has-lightbox {
    alternating logos | text and text | logos. The .client-logo card itself lives in home.css. ---- */
 .cl-intro {
   padding: calc(var(--header-h) + 4.5rem) 0 4.5rem;
+  /* The glows fade out to white before the section's bottom edge (top layer), so the intro melts
+     into the stats band instead of ending on a hard line. */
   background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0) 60%, #fff 100%),
     radial-gradient(40rem 26rem at 100% 0%, rgba(32, 143, 206, 0.12), transparent 70%),
-    radial-gradient(30rem 20rem at 0% 100%, rgba(0, 23, 109, 0.06), transparent 70%);
+    radial-gradient(34rem 24rem at 0% 45%, rgba(32, 143, 206, 0.08), transparent 70%);
 }
 .cl-intro__grid {
   display: grid;
@@ -1540,5 +1543,91 @@ body.has-lightbox {
   .cl-stats__item:nth-child(even) {
     justify-content: flex-start;
     border-left: 0;
+  }
+}
+
+/* ---- Clients page: soft animated swooshes on alternating edges ----
+   Two layered off-screen ellipses per section; only their curved edge shows, drifting slowly.
+   Sides: intro top-right, then each sector on its logos' side. overflow: clip (not hidden)
+   keeps them inside the section without breaking the sticky sector text. */
+.cl-intro,
+.cl-group {
+  position: relative;
+  overflow: hidden;
+  overflow: clip;
+}
+.cl-intro > .container,
+.cl-group > .container {
+  position: relative;
+  z-index: 1;
+}
+.cl-intro::before,
+.cl-intro::after,
+.cl-group::before,
+.cl-group::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  width: 80vw;
+  max-width: 1100px;
+  aspect-ratio: 1.7;
+  border-radius: 50%;
+  pointer-events: none;
+  background: linear-gradient(var(--sw-angle), rgba(32, 143, 206, 0.26), rgba(32, 143, 206, 0) 45%);
+  animation: cl-drift 18s ease-in-out infinite alternate;
+}
+.cl-intro::after,
+.cl-group::after {
+  width: 96vw;
+  max-width: 1320px;
+  background: linear-gradient(var(--sw-angle), rgba(32, 143, 206, 0.12), rgba(32, 143, 206, 0) 40%);
+  animation-duration: 24s;
+  animation-direction: alternate-reverse;
+}
+.cl-intro {
+  --sw-angle: 45deg;
+}
+.cl-intro::before,
+.cl-intro::after {
+  top: -20vw;
+  right: -30vw;
+}
+/* Sector swooshes sit inside the section (bottom: 3vw, ellipse centre pushed off-screen with
+   translate) so the lower curve sweeps away before the edge instead of being cut by it. */
+.cl-group {
+  --sw-angle: 240deg;
+}
+.cl-group::before,
+.cl-group::after {
+  bottom: 3vw;
+  left: 0;
+  width: clamp(420px, 70vw, 1000px);
+  aspect-ratio: 2.2;
+  translate: -60% 0;
+}
+.cl-group::after {
+  bottom: 1vw;
+  width: clamp(520px, 86vw, 1200px);
+}
+.cl-group--flip {
+  --sw-angle: 120deg;
+}
+.cl-group--flip::before,
+.cl-group--flip::after {
+  left: auto;
+  right: 0;
+  translate: 60% 0;
+}
+@keyframes cl-drift {
+  to {
+    transform: translate(2.5vw, -1.5vw) rotate(6deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cl-intro::before,
+  .cl-intro::after,
+  .cl-group::before,
+  .cl-group::after {
+    animation: none;
   }
 }
