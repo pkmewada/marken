@@ -10,7 +10,7 @@
   font-size: clamp(1.7rem, 3vw, 2.4rem);
 }
 .section-head p {
-  max-width: 52ch;
+  max-width: 70ch;
   margin: 1.25rem auto 0;
   line-height: 1.75;
 }
