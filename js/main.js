@@ -25,14 +25,16 @@ function showFormMessage(el, text, type, onHidden) {
 }
 
 // Header: transparent-over-hero -> solid on scroll (always solid on
-// interior pages that have no hero to sit over); compact once scrolled, on every page
+// interior pages that have no hero to sit over); compact once scrolled on the
+// homepage, always compact on every other page
 const header = document.querySelector(".site-header");
 if (header) {
   const hasHero = !!document.querySelector(".hero");
+  const isHome = document.body.classList.contains("home-page");
   const onScroll = () => {
     const scrolled = window.scrollY > 10;
     header.classList.toggle("is-solid", !hasHero || scrolled);
-    header.classList.toggle("is-compact", scrolled);
+    header.classList.toggle("is-compact", !isHome || scrolled);
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
