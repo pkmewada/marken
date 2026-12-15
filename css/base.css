@@ -30,6 +30,15 @@
   }
 }
 
+/* Every page except the homepage starts with the compact header (main.js), which on
+   desktop is only the utility bar tall — so content offsets must clear that, not the
+   full header. Below 1024px the header never collapses, so the default stays. */
+@media (min-width: 1025px) {
+  body:not(.home-page) {
+    --header-h: var(--util-h);
+  }
+}
+
 * {
   box-sizing: border-box;
 }
